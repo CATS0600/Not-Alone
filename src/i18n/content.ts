@@ -50,9 +50,10 @@ export const content: Record<Locale, SiteCopy> = {
     lang: 'zh',
     ogLocale: 'zh_CN',
     meta: {
-      title: 'Crepus Not-Alone — 这并非你故事的结局',
+      title: 'Crepus Not-Alone',
       description:
-        'Crepus Not-Alone 是一个温和、无评判的双语心理健康与情绪支持导航站，为你直连公益求助资源、匿名自测与国际及华语心理援助热线。',
+        //'Crepus Not-Alone 是一个温和、无评判的双语心理健康与情绪支持导航站，为你直连公益求助资源、匿名自测与国际及华语心理援助热线。',
+        '',
     },
     skipToContent: '跳到主要内容',
     nav: {
@@ -66,7 +67,7 @@ export const content: Record<Locale, SiteCopy> = {
     },
     findHelp: {
       heading: 'FIND HELP',
-      lead: '下面每一项都是可信赖的公益心理援助、对话支持与自我了解入口，按自己的节奏打开最适合此刻的那一扇门。',
+      lead: '无论你面临什么，你都应该获得帮助。',
     },
     intlResources: {
       metaTitle: '国际与华语紧急援助目录 — Crepus Not-Alone',
@@ -90,7 +91,7 @@ export const content: Record<Locale, SiteCopy> = {
       disclaimerTitle: '医疗与紧急情况免责声明',
       disclaimerBody:
         'Crepus Not-Alone 仅作为公益与非营利心理健康资源的导航入口，本站不提供专业医学诊断、临床心理治疗或医疗建议，亦不能替代执业医师、心理治疗师或当地紧急救援服务。若面临紧急生命危险，请立即联系当地急救中心或前往医院急诊。',
-      photoCredit: '自然摄影素材来源：Unsplash。',
+      photoCredit: '自然摄影素材来源:Unsplash。',
       copyright: 'Copyright © 2026 Crepus Not-Alone, All rights reserved.',
     },
   },
@@ -98,9 +99,10 @@ export const content: Record<Locale, SiteCopy> = {
     lang: 'en',
     ogLocale: 'en_US',
     meta: {
-      title: 'Crepus Not-Alone — This is Not The End of Your Story',
+      title: 'Crepus Not-Alone',
       description:
-        'A warm, non-judgmental bilingual mental health routing portal connecting you to free crisis chat, screenings, supportive readings, and international helplines.',
+        //'A warm, non-judgmental bilingual mental health routing portal connecting you to free crisis chat, screenings, supportive readings, and international helplines.',
+        '',
     },
     skipToContent: 'Skip to main content',
     nav: {
@@ -114,7 +116,7 @@ export const content: Record<Locale, SiteCopy> = {
     },
     findHelp: {
       heading: 'FIND HELP',
-      lead: 'Trusted non-profit support lines, anonymous screenings, honest essays, and global crisis directories gathered in one calm place.',
+      lead: 'No matter what you’re facing, you deserve to be connected to help.',
     },
     intlResources: {
       metaTitle: 'International & Sinophone Crisis Resources — Crepus Not-Alone',
