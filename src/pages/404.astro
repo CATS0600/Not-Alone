@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  lang="zh"
+  title="404 — Not Alone"
+  description="未找到所请求的页面。Page not found."
+  pathname="/404"
+  hideNavLinks={true}
+>
+  <section class="py-20 md:py-32">
+    <div class="mx-auto max-w-[1200px] px-6 md:px-10 lg:px-12">
+      <div class="max-w-[56ch] space-y-5">
+        <p class="font-mono text-[14px] font-medium text-[var(--accent)]">404</p>
+        <h1 class="text-[32px] leading-[1.2] font-semibold tracking-tight text-[var(--ink)] md:text-[40px]">
+          页面不存在 / Page not found
+        </h1>
+        <p class="text-[16px] leading-[1.65] text-[var(--muted)]">
+          你访问的地址可能已变更或暂未创建。可返回中文主页或英文主页继续浏览。
+        </p>
+        <p class="text-[15px] leading-[1.65] text-[var(--muted)]">
+          The page you requested could not be found. Return to the Chinese or English home page below.
+        </p>
+        <div class="flex flex-col gap-3 pt-2 sm:flex-row">
+          <a
+            href="/zh"
+            class="inline-flex min-h-[46px] items-center justify-center rounded-md bg-[var(--accent)] px-6 text-[15px] font-medium text-[var(--on-accent)] transition-colors hover:bg-[var(--accent-hover)]"
+          >
+            返回中文主页 (/zh)
+          </a>
+          <a
+            href="/en"
+            class="inline-flex min-h-[46px] items-center justify-center rounded-md border border-[var(--hairline)] bg-[var(--surface)] px-6 text-[15px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
+          >
+            Return to English (/en)
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Astro build & generated types
+dist/
+.astro/
+
+# Cloudflare Wrangler
+.wrangler/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.taste-skill/
