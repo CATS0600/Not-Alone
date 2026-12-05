@@ -2,46 +2,98 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+  font-family: "Climate Crisis";
+  src: url("/fonts/ClimateCrisis-Regular-VariableFont_YEAR.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-Variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans TC";
+  src: url("/fonts/NotoSansTC-VF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --bg: #FAF9F5;
-  --surface: #F1EFEA;
-  --ink: #171614;
-  --muted: #57534E;
-  --hairline: rgba(23, 22, 20, 0.12);
-  --accent: #A63D1E;
-  --accent-hover: #8C3218;
+  --bg: #F9F7F2;
+  --surface: #F1EEE6;
+  --card: #FFFFFF;
+  --ink: #16221F;
+  --muted: #4C5B56;
+  --hairline: rgba(22, 34, 31, 0.12);
+  --hairline-strong: rgba(22, 34, 31, 0.24);
+  --accent: #224B40;
+  --accent-hover: #17372E;
+  --accent-soft: rgba(34, 75, 64, 0.09);
   --on-accent: #FAF9F5;
-  --band-bg: #171614;
-  --band-surface: #22201D;
-  --band-ink: #F4F2EC;
-  --band-muted: #A8A29E;
-  --band-hairline: rgba(244, 242, 236, 0.14);
+  --crisis: #9E3A26;
+  --crisis-hover: #832E1D;
+  --crisis-soft: rgba(158, 58, 38, 0.09);
+  --crisis-border: rgba(158, 58, 38, 0.28);
+  --nav-bg: rgba(249, 247, 242, 0.90);
+  --btn-radius: 6px;
+  --btn-bg: rgba(241, 238, 230, 0.72);
+  --btn-bg-hover: rgba(34, 75, 64, 0.14);
+  --btn-border: rgba(22, 34, 31, 0.22);
+  --btn-border-hover: rgba(22, 34, 31, 0.54);
+  --btn-highlight: rgba(255, 255, 255, 0.55);
+  --btn-highlight-hover: rgba(255, 255, 255, 0.75);
+  --btn-shadow: 0 8px 24px rgba(22, 34, 31, 0.07);
+  --btn-shadow-hover: 0 14px 32px rgba(22, 34, 31, 0.14);
 }
 
 .dark {
-  --bg: #121110;
-  --surface: #1C1A18;
-  --ink: #F4F2EC;
-  --muted: #A8A29E;
-  --hairline: rgba(244, 242, 236, 0.14);
-  --accent: #E27D58;
-  --accent-hover: #EB9170;
-  --on-accent: #121110;
-  --band-bg: #1C1A18;
-  --band-surface: #24221F;
-  --band-ink: #F4F2EC;
-  --band-muted: #A8A29E;
-  --band-hairline: rgba(244, 242, 236, 0.14);
+  --bg: #0D1614;
+  --surface: #14221F;
+  --card: #182925;
+  --ink: #EFEAE0;
+  --muted: #AEB8B3;
+  --hairline: rgba(239, 234, 224, 0.13);
+  --hairline-strong: rgba(239, 234, 224, 0.26);
+  --accent: #7EB3A2;
+  --accent-hover: #96C5B6;
+  --accent-soft: rgba(126, 179, 162, 0.14);
+  --on-accent: #0B1513;
+  --crisis: #E58C76;
+  --crisis-hover: #EEA390;
+  --crisis-soft: rgba(229, 140, 118, 0.14);
+  --crisis-border: rgba(229, 140, 118, 0.34);
+  --nav-bg: rgba(13, 22, 20, 0.90);
+  --btn-bg: rgba(19, 49, 41, 0.48);
+  --btn-bg-hover: rgba(64, 109, 97, 0.54);
+  --btn-border: rgba(239, 234, 224, 0.22);
+  --btn-border-hover: rgba(239, 234, 224, 0.56);
+  --btn-highlight: rgba(239, 234, 224, 0.08);
+  --btn-highlight-hover: rgba(239, 234, 224, 0.16);
+  --btn-shadow: 0 8px 24px rgba(2, 16, 16, 0.38);
+  --btn-shadow-hover: 0 14px 32px rgba(2, 16, 16, 0.55);
 }
 
 @layer base {
   html {
     background-color: var(--bg);
     color: var(--ink);
-    font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "Manrope", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  html[lang^="zh"] {
+    font-family: "Noto Sans TC", "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
 
   body {
@@ -50,19 +102,55 @@
     color: var(--ink);
     min-height: 100vh;
     font-size: 16px;
+    font-weight: 400;
     line-height: 1.65;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  html[lang="en"] h1,
+  html[lang="en"] h2 {
+    font-family: "Climate Crisis", "Manrope", sans-serif;
+    font-weight: 400;
+    font-variation-settings: "YEAR" 1979;
+    font-synthesis: none;
+  }
+
+  html[lang^="zh"] h1 {
+    font-family: "Noto Sans TC", "Manrope", sans-serif;
+    font-weight: 900;
+    font-synthesis: none;
+  }
+
+  html[lang^="zh"] h2 {
+    font-family: "Noto Sans TC", "Manrope", sans-serif;
+    font-weight: 800;
+    font-synthesis: none;
   }
 
   code,
   pre,
   .font-mono {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
+}
+
+.brand-wordmark,
+.heading-display,
+html[lang^="zh"] h2.heading-display {
+  font-family: "Climate Crisis", "Manrope", sans-serif;
+  font-weight: 400;
+  font-variation-settings: "YEAR" 1979;
+  font-synthesis: none;
+  letter-spacing: 0.01em;
+}
+
+#find-help {
+  scroll-margin-top: 88px;
 }
 
 @keyframes heroEnter {
@@ -80,6 +168,88 @@
   animation: heroEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.resource-card {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms ease;
+}
+
+.resource-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--hairline-strong);
+}
+
+.cv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 13px 26px;
+  border-radius: var(--btn-radius);
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 var(--btn-highlight), var(--btn-shadow);
+  transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cv-btn:hover {
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-border-hover);
+  color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 var(--btn-highlight-hover), var(--btn-shadow-hover);
+}
+
+.cv-btn:active {
+  transform: translateY(0) scale(0.985);
+  box-shadow: inset 0 1px 0 var(--btn-highlight), var(--btn-shadow);
+}
+
+.cv-btn-crisis {
+  background: var(--crisis-soft);
+  border-color: var(--crisis-border);
+  color: var(--crisis);
+}
+
+.cv-btn-crisis:hover {
+  background: var(--crisis);
+  border-color: var(--crisis);
+  color: var(--on-accent);
+}
+
+.cv-btn-arrow,
+.cv-btn-arrow-ext {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cv-btn:hover .cv-btn-arrow {
+  transform: translateX(4px);
+}
+
+.cv-btn:hover .cv-btn-arrow-ext {
+  transform: translate(2px, -2px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -89,6 +259,10 @@
     animation: none;
   }
 
+  .resource-card,
+  .cv-btn,
+  .cv-btn-arrow,
+  .cv-btn-arrow-ext,
   *,
   *::before,
   *::after {

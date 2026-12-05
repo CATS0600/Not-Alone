@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>International Resources — Crepus Not-Alone</title>
+    <meta
+      name="description"
+      content="International & Sinophone crisis helplines directory. Choose 中文 (/zh/intl-resources) or English (/en/intl-resources)."
+    />
+    <meta name="theme-color" content="#F9F7F2" />
+    <link rel="icon" type="image/svg+xml" href="/CNA.svg" />
+    <link rel="alternate icon" type="image/x-icon" href="/CNA.ico" />
+    <link rel="canonical" href="https://not-alone.crepus.asia/intl-resources" />
+    <link rel="alternate" hreflang="zh-CN" href="https://not-alone.crepus.asia/zh/intl-resources" />
+    <link rel="alternate" hreflang="en" href="https://not-alone.crepus.asia/en/intl-resources" />
+    <link rel="alternate" hreflang="x-default" href="https://not-alone.crepus.asia/intl-resources" />
+    <noscript>
+      <meta http-equiv="refresh" content="2;url=/zh/intl-resources" />
+    </noscript>
+    <script is:inline>
+      (function () {
+        try {
+          var storedTheme = localStorage.getItem('not-alone-theme');
+          if (storedTheme === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.dataset.theme = 'dark';
+          } else {
+            document.documentElement.dataset.theme = 'light';
+          }
+          var savedLang = localStorage.getItem('not-alone-lang');
+          if (savedLang === 'en' || savedLang === 'zh') {
+            window.location.replace('/' + savedLang + '/intl-resources');
+            return;
+          }
+          var browserLang = (navigator.language || '').toLowerCase();
+          var target = browserLang.indexOf('en') === 0 ? '/en/intl-resources' : '/zh/intl-resources';
+          window.location.replace(target);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen items-center justify-center bg-[var(--bg)] px-6 py-12 text-[var(--ink)] antialiased">
+    <main class="w-full max-w-[520px] rounded-2xl border border-[var(--hairline)] bg-[var(--card)] p-8">
+      <div class="brand-wordmark text-[20px] leading-none text-[var(--ink)]">
+        Crepus Not-Alone
+      </div>
+
+      <h1 class="mt-5 text-[24px] leading-[1.3] tracking-tight text-[var(--ink)]">
+        International Resources / 国际与华语援助目录
+      </h1>
+      <p class="mt-2.5 text-[15px] leading-[1.65] text-[var(--muted)]">
+        请选择语言版本以查看各地危机热线 / Choose your language to view crisis helplines.
+      </p>
+
+      <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <a
+          href="/zh/intl-resources"
+          onclick="try{localStorage.setItem('not-alone-lang','zh')}catch(e){}"
+          class="cv-btn"
+        >
+          中文援助目录 (/zh/intl-resources)
+        </a>
+        <a
+          href="/en/intl-resources"
+          onclick="try{localStorage.setItem('not-alone-lang','en')}catch(e){}"
+          class="cv-btn"
+        >
+          English Directory (/en/intl-resources)
+        </a>
+      </div>
+    </main>
+  </body>
+</html>

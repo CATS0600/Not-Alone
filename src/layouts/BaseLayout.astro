@@ -1,21 +1,31 @@
 ---
 import '../styles/global.css';
-import { content, GITHUB_URL, type Locale } from '../i18n/content';
+import { content } from '../i18n/content';
+import type { Locale } from '../data/resources';
 
 interface Props {
   lang: Locale;
   title: string;
   description: string;
   pathname: string;
-  hideNavLinks?: boolean;
+  zhHref?: string;
+  enHref?: string;
 }
 
-const { lang, title, description, pathname, hideNavLinks = false } = Astro.props;
+const {
+  lang,
+  title,
+  description,
+  pathname,
+  zhHref = '/zh',
+  enHref = '/en',
+} = Astro.props;
+
 const copy = content[lang];
 const siteOrigin = 'https://not-alone.crepus.asia';
 const canonicalUrl = `${siteOrigin}${pathname}`;
-const zhUrl = `${siteOrigin}/zh`;
-const enUrl = `${siteOrigin}/en`;
+const zhUrl = `${siteOrigin}${zhHref}`;
+const enUrl = `${siteOrigin}${enHref}`;
 ---
 
 <!doctype html>
@@ -25,15 +35,16 @@ const enUrl = `${siteOrigin}/en`;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#FAF9F5" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#F9F7F2" />
+    <link rel="icon" type="image/svg+xml" href="/CNA.svg" />
+    <link rel="alternate icon" type="image/x-icon" href="/CNA.ico" />
 
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="x-default" href={`${siteOrigin}/`} />
 
-    <meta property="og:site_name" content="Not Alone" />
+    <meta property="og:site_name" content="Crepus Not-Alone" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -43,25 +54,21 @@ const enUrl = `${siteOrigin}/en`;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-
     <script is:inline>
       (function () {
         try {
           var stored = localStorage.getItem('not-alone-theme');
-          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var isDark = stored === 'dark' || (stored !== 'light' && prefersDark);
-          if (isDark) {
+          if (stored === 'dark') {
             document.documentElement.classList.add('dark');
+            document.documentElement.dataset.theme = 'dark';
             var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', '#121110');
+            if (meta) meta.setAttribute('content', '#0D1614');
+          } else {
+            document.documentElement.dataset.theme = 'light';
           }
-        } catch (e) {}
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
       })();
     </script>
   </head>
@@ -73,172 +80,89 @@ const enUrl = `${siteOrigin}/en`;
       {copy.skipToContent}
     </a>
 
-    <header class="fixed inset-x-0 top-0 z-30 h-16 border-b border-[var(--hairline)] bg-[var(--bg)] md:h-[72px]">
-      <div class="mx-auto flex h-full max-w-[1200px] items-center justify-between px-6 md:px-10 lg:px-12">
+    <header class="fixed inset-x-0 top-0 z-30 h-16 border-b border-[var(--hairline)] bg-[var(--nav-bg)] backdrop-blur-md md:h-[72px]">
+      <div class="mx-auto flex h-full max-w-[1080px] items-center justify-between gap-4 px-4 sm:px-6 md:px-10">
         <a
           href={`/${lang}`}
-          class="inline-flex items-center gap-2.5 text-[18px] font-semibold tracking-tight text-[var(--ink)] no-underline"
+          class="brand-wordmark shrink-0 text-[15px] leading-none text-[var(--ink)] no-underline transition-opacity hover:opacity-75 sm:text-[18px] md:text-[20px]"
         >
-          <svg class="h-6 w-6 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <circle cx="12.5" cy="16" r="6.5" stroke="currentColor" stroke-width="2.2" />
-            <circle cx="19.5" cy="16" r="6.5" stroke="var(--accent)" stroke-width="2.2" />
-          </svg>
-          <span>Not Alone</span>
+          Crepus Not-Alone
         </a>
 
-        {!hideNavLinks && (
-          <nav class="hidden items-center gap-8 md:flex" aria-label="Primary">
+        <div class="flex shrink-0 items-center gap-4 sm:gap-5">
+          <nav
+            class="flex items-center gap-2 text-[13px] font-semibold tracking-wider sm:text-[14px]"
+            aria-label={copy.nav.langSwitchAriaLabel}
+          >
             <a
-              href={`/${lang}#overview`}
-              class="text-[15px] font-medium text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
+              href={enHref}
+              data-lang-switch="en"
+              aria-current={lang === 'en' ? 'page' : undefined}
+              class:list={[
+                'inline-flex min-h-[40px] items-center border-0 bg-transparent px-1 no-underline transition-colors',
+                lang === 'en'
+                  ? 'text-[var(--ink)] underline underline-offset-4'
+                  : 'text-[var(--muted)] hover:text-[var(--ink)]',
+              ]}
             >
-              {copy.nav.overview}
+              EN
             </a>
+            <span class="text-[var(--hairline-strong)] select-none" aria-hidden="true">/</span>
             <a
-              href={`/${lang}#architecture`}
-              class="text-[15px] font-medium text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
+              href={zhHref}
+              data-lang-switch="zh"
+              aria-current={lang === 'zh' ? 'page' : undefined}
+              class:list={[
+                'inline-flex min-h-[40px] items-center border-0 bg-transparent px-1 no-underline transition-colors',
+                lang === 'zh'
+                  ? 'text-[var(--ink)] underline underline-offset-4'
+                  : 'text-[var(--muted)] hover:text-[var(--ink)]',
+              ]}
             >
-              {copy.nav.architecture}
-            </a>
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-[15px] font-medium text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
-            >
-              {copy.nav.repository}
+              ZH
             </a>
           </nav>
-        )}
-
-        <div class="flex items-center gap-2.5">
-          <a
-            href={copy.nav.switchHref}
-            data-lang-switch={copy.nav.switchTargetLang}
-            class="inline-flex min-h-[44px] items-center rounded-md border border-[var(--hairline)] bg-[var(--surface)] px-3.5 text-[14px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)] active:translate-y-px"
-          >
-            {copy.nav.switchLabel}
-          </a>
 
           <button
             type="button"
             id="theme-toggle"
             aria-label={copy.nav.themeToggleLabel}
-            class="inline-flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-md border border-[var(--hairline)] bg-transparent text-[var(--ink)] transition-colors hover:border-[var(--ink)] active:translate-y-px"
+            class="inline-flex h-[40px] w-[40px] shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-[var(--ink)] transition-opacity hover:opacity-70 active:translate-y-px"
           >
-            <svg class="h-[18px] w-[18px] dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <svg class="h-[18px] w-[18px] dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
             </svg>
-            <svg class="hidden h-[18px] w-[18px] dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <svg class="hidden h-[18px] w-[18px] dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4" />
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
             </svg>
           </button>
-
-          {!hideNavLinks && (
-            <button
-              type="button"
-              id="mobile-menu-toggle"
-              aria-expanded="false"
-              aria-controls="mobile-menu-drawer"
-              aria-label={copy.nav.menuOpenLabel}
-              class="inline-flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-md border border-[var(--hairline)] bg-transparent text-[var(--ink)] transition-colors hover:border-[var(--ink)] md:hidden"
-            >
-              <svg id="menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M4 7h16M4 12h16M4 17h16" />
-              </svg>
-              <svg id="menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M6 6l12 12M18 6l-12 12" />
-              </svg>
-            </button>
-          )}
         </div>
       </div>
-
-      {!hideNavLinks && (
-        <div
-          id="mobile-menu-drawer"
-          hidden
-          class="border-b border-[var(--hairline)] bg-[var(--bg)] px-6 py-4 md:hidden"
-        >
-          <nav class="flex flex-col gap-1" aria-label="Mobile navigation">
-            <a
-              href={`/${lang}#overview`}
-              data-mobile-link
-              class="flex min-h-[48px] items-center border-b border-[var(--hairline)] text-[16px] font-medium text-[var(--ink)]"
-            >
-              {copy.nav.overview}
-            </a>
-            <a
-              href={`/${lang}#architecture`}
-              data-mobile-link
-              class="flex min-h-[48px] items-center border-b border-[var(--hairline)] text-[16px] font-medium text-[var(--ink)]"
-            >
-              {copy.nav.architecture}
-            </a>
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-mobile-link
-              class="flex min-h-[48px] items-center text-[16px] font-medium text-[var(--ink)]"
-            >
-              {copy.nav.repository}
-            </a>
-          </nav>
-        </div>
-      )}
     </header>
 
     <main id="main-content" class="pt-16 md:pt-[72px]">
       <slot />
     </main>
 
-    <footer class="border-t border-[var(--hairline)] bg-[var(--bg)] py-12">
-      <div class="mx-auto flex max-w-[1200px] flex-col gap-8 px-6 md:flex-row md:items-center md:justify-between md:px-10 lg:px-12">
-        <div class="space-y-1.5">
-          <div class="inline-flex items-center gap-2 text-[17px] font-semibold tracking-tight text-[var(--ink)]">
-            <svg class="h-5 w-5 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <circle cx="12.5" cy="16" r="6.5" stroke="currentColor" stroke-width="2.2" />
-              <circle cx="19.5" cy="16" r="6.5" stroke="var(--accent)" stroke-width="2.2" />
-            </svg>
-            <span>Not Alone</span>
-          </div>
-          <p class="text-[14px] text-[var(--muted)]">{copy.footer.motto}</p>
+    <footer class="border-t border-[var(--hairline)] bg-[var(--bg)] py-12 md:py-14">
+      <div class="mx-auto max-w-[1080px] space-y-6 px-4 sm:px-6 md:px-10">
+        <div class="text-left">
+          <span class="brand-wordmark inline-block cursor-default text-[18px] leading-none text-[var(--ink)] sm:text-[20px]">
+            Crepus Not-Alone
+          </span>
         </div>
 
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-[14px]">
-          <a
-            href="/zh"
-            data-lang-switch="zh"
-            aria-current={lang === 'zh' ? 'page' : undefined}
-            class:list={[
-              'min-h-[44px] inline-flex items-center transition-colors hover:text-[var(--ink)]',
-              lang === 'zh' ? 'font-semibold text-[var(--ink)] underline underline-offset-4' : 'text-[var(--muted)]',
-            ]}
-          >
-            {copy.footer.zhLabel}
-          </a>
-          <a
-            href="/en"
-            data-lang-switch="en"
-            aria-current={lang === 'en' ? 'page' : undefined}
-            class:list={[
-              'min-h-[44px] inline-flex items-center transition-colors hover:text-[var(--ink)]',
-              lang === 'en' ? 'font-semibold text-[var(--ink)] underline underline-offset-4' : 'text-[var(--muted)]',
-            ]}
-          >
-            {copy.footer.enLabel}
-          </a>
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="min-h-[44px] inline-flex items-center text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
-          >
-            {copy.footer.repoLabel}
-          </a>
-          <span class="text-[var(--muted)]">{copy.footer.copyright}</span>
+        <div class="border-0 bg-transparent p-0">
+          <p class="text-[13px] font-semibold text-[var(--ink)]">{copy.footer.disclaimerTitle}</p>
+          <p class="mt-1.5 max-w-[78ch] text-[13px] leading-relaxed text-[var(--muted)]">
+            {copy.footer.disclaimerBody}
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-2 pt-2 text-[13px] text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
+          <span>{copy.footer.copyright}</span>
+          <span>{copy.footer.photoCredit}</span>
         </div>
       </div>
     </footer>
@@ -251,11 +175,12 @@ const enUrl = `${siteOrigin}/en`;
             var root = document.documentElement;
             var nextDark = !root.classList.contains('dark');
             root.classList.toggle('dark', nextDark);
+            root.dataset.theme = nextDark ? 'dark' : 'light';
             try {
               localStorage.setItem('not-alone-theme', nextDark ? 'dark' : 'light');
             } catch (e) {}
             var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', nextDark ? '#121110' : '#FAF9F5');
+            if (meta) meta.setAttribute('content', nextDark ? '#0D1614' : '#F9F7F2');
           });
         }
 
@@ -269,33 +194,6 @@ const enUrl = `${siteOrigin}/en`;
             }
           });
         });
-
-        var menuBtn = document.getElementById('mobile-menu-toggle');
-        var drawer = document.getElementById('mobile-menu-drawer');
-        var iconOpen = document.getElementById('menu-icon-open');
-        var iconClose = document.getElementById('menu-icon-close');
-
-        if (menuBtn && drawer) {
-          var setMenuOpen = function (open) {
-            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-            drawer.hidden = !open;
-            if (iconOpen && iconClose) {
-              iconOpen.classList.toggle('hidden', open);
-              iconClose.classList.toggle('hidden', !open);
-            }
-          };
-
-          menuBtn.addEventListener('click', function () {
-            var isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
-            setMenuOpen(!isExpanded);
-          });
-
-          drawer.querySelectorAll('[data-mobile-link]').forEach(function (link) {
-            link.addEventListener('click', function () {
-              setMenuOpen(false);
-            });
-          });
-        }
       })();
     </script>
   </body>

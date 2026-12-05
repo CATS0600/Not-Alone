@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { content } from '../i18n/content';
+import {
+  GLOBAL_DIRECTORIES,
+  HK_TW_HOTLINES,
+  MAINLAND_CHINA_HOTLINES,
+  type Locale,
+} from '../data/resources';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = content[locale];
+const intl = copy.intlResources;
+---
+
+<BaseLayout
+  lang={locale}
+  title={intl.metaTitle}
+  description={intl.metaDescription}
+  pathname={`/${locale}/intl-resources`}
+  zhHref="/zh/intl-resources"
+  enHref="/en/intl-resources"
+>
+  <section class="pt-10 pb-16 md:pt-14 md:pb-24">
+    <div class="mx-auto max-w-[1080px] space-y-12 px-4 sm:px-6 md:px-10">
+      <div class="space-y-5">
+        <a
+          href={`/${locale}`}
+          class="inline-flex min-h-[40px] items-center text-[14px] font-semibold text-[var(--accent)] no-underline transition-opacity hover:opacity-75"
+        >
+          {intl.backLabel}
+        </a>
+
+        <div class="max-w-[68ch] space-y-3">
+          <p class="text-[13px] font-semibold tracking-wider text-[var(--crisis)] uppercase">
+            {intl.eyebrow}
+          </p>
+          <h1 class="text-[28px] leading-[1.2] tracking-tight text-[var(--ink)] sm:text-[36px] md:text-[42px]">
+            {intl.title}
+          </h1>
+          <p class="text-[15px] leading-[1.75] font-normal text-[var(--muted)] sm:text-[16px]">
+            {intl.lead}
+          </p>
+        </div>
+      </div>
+
+      <!-- Mainland China -->
+      <div class="space-y-4">
+        <div class="space-y-1">
+          <h2 class="text-[20px] leading-[1.3] text-[var(--ink)] sm:text-[24px]">
+            {intl.mainlandHeading}
+          </h2>
+          <p class="text-[14px] text-[var(--muted)]">{intl.mainlandSub}</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4">
+          {MAINLAND_CHINA_HOTLINES.map((hotline) => (
+            <article class="resource-card flex flex-col justify-between gap-4 rounded-2xl border border-[var(--hairline)] bg-[var(--card)] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+              <div class="max-w-[64ch] space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-[18px] font-semibold text-[var(--ink)]">
+                    {hotline.name[locale]}
+                  </h3>
+                  <span class="rounded-full bg-[var(--surface)] px-2.5 py-0.5 text-[12px] font-medium text-[var(--muted)]">
+                    {hotline.region[locale]} · {hotline.availability[locale]}
+                  </span>
+                </div>
+                <p class="text-[14px] leading-relaxed text-[var(--muted)]">
+                  {hotline.note[locale]}
+                </p>
+              </div>
+
+              <div class="shrink-0">
+                <a
+                  href={hotline.telHref}
+                  class="cv-btn w-full font-mono sm:w-auto"
+                >
+                  {intl.callLabel} {hotline.phoneDisplay}
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- Hong Kong & Taiwan -->
+      <div class="space-y-4">
+        <div class="space-y-1">
+          <h2 class="text-[20px] leading-[1.3] text-[var(--ink)] sm:text-[24px]">
+            {intl.hkTwHeading}
+          </h2>
+          <p class="text-[14px] text-[var(--muted)]">{intl.hkTwSub}</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4">
+          {HK_TW_HOTLINES.map((hotline) => (
+            <article class="resource-card flex flex-col justify-between gap-4 rounded-2xl border border-[var(--hairline)] bg-[var(--card)] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+              <div class="max-w-[64ch] space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-[18px] font-semibold text-[var(--ink)]">
+                    {hotline.name[locale]}
+                  </h3>
+                  <span class="rounded-full bg-[var(--surface)] px-2.5 py-0.5 text-[12px] font-medium text-[var(--muted)]">
+                    {hotline.region[locale]} · {hotline.availability[locale]}
+                  </span>
+                </div>
+                <p class="text-[14px] leading-relaxed text-[var(--muted)]">
+                  {hotline.note[locale]}
+                </p>
+              </div>
+
+              <div class="flex shrink-0 flex-wrap items-center gap-2.5">
+                <a
+                  href={hotline.telHref}
+                  class="cv-btn font-mono"
+                >
+                  {intl.callLabel} {hotline.phoneDisplay}
+                </a>
+                {hotline.websiteUrl && hotline.websiteLabel && (
+                  <a
+                    href={hotline.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cv-btn"
+                  >
+                    <span>{hotline.websiteLabel[locale]}</span>
+                    <span class="cv-btn-arrow-ext" aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- Global & Multi-Country Directories -->
+      <div class="space-y-4">
+        <div class="space-y-1">
+          <h2 class="text-[20px] leading-[1.3] text-[var(--ink)] sm:text-[24px]">
+            {intl.globalHeading}
+          </h2>
+          <p class="text-[14px] text-[var(--muted)]">{intl.globalSub}</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4">
+          {GLOBAL_DIRECTORIES.map((dir) => (
+            <article class="resource-card flex flex-col justify-between gap-4 rounded-2xl border border-[var(--hairline)] bg-[var(--card)] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+              <div class="max-w-[64ch] space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-[18px] font-semibold text-[var(--ink)]">
+                    {dir.name[locale]}
+                  </h3>
+                  <span class="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[12px] font-semibold text-[var(--accent)]">
+                    {dir.coverage[locale]}
+                  </span>
+                </div>
+                <p class="text-[14px] leading-relaxed text-[var(--muted)]">
+                  {dir.description[locale]}
+                </p>
+              </div>
+
+              <div class="shrink-0">
+                <a
+                  href={dir.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cv-btn w-full sm:w-auto"
+                >
+                  <span>{dir.ctaLabel[locale]}</span>
+                  <span class="cv-btn-arrow-ext" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- Local Emergency Services Note -->
+      <div class="rounded-2xl border border-[var(--crisis-border)] bg-[var(--crisis-soft)] p-5 sm:p-6">
+        <p class="text-[14px] leading-relaxed text-[var(--ink)]">
+          {intl.emergencyNote}
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
