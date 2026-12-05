@@ -232,12 +232,12 @@ export const FIND_HELP_CARDS: FindHelpCard[] = [
       zh: 'International & Sinophone Crisis Resources（国际与华语紧急援助目录）',
     },
     description: {
-      en: 'Direct clickable crisis hotlines across Mainland China, Hong Kong, and Taiwan, alongside verified global directories covering 130+ countries.',
+      en: 'Direct clickable crisis hotlines across Mainland China, Hong Kong S.A.R, China, and Taiwan, China alongside verified global directories covering 130+ countries.',
       zh: '汇总中国大陆、香港、台湾可直连拨打的华语心理援助专线，以及覆盖全球 130 多个国家的权威危机干预机构目录。',
     },
     regionBadge: {
-      en: 'CN / HK / TW & 130+ Countries',
-      zh: '中国大陆 / 港澳台及全球多国',
+      en: '130+ Countries',
+      zh: '全球多国',
     },
     ctaLabel: {
       en: 'View International Resources',
@@ -321,7 +321,7 @@ export const HK_TW_HOTLINES: RegionalHotline[] = [
     },
     region: {
       zh: '中国香港',
-      en: 'Hong Kong',
+      en: 'Hong Kong S.A.R, China',
     },
     availability: {
       zh: '24 小时多语种',
@@ -347,7 +347,7 @@ export const HK_TW_HOTLINES: RegionalHotline[] = [
     },
     region: {
       zh: '中国台湾',
-      en: 'Taiwan',
+      en: 'Taiwan, China',
     },
     availability: {
       zh: '24 小时免费专线',

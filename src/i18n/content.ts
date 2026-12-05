@@ -123,7 +123,7 @@ export const content: Record<Locale, SiteCopy> = {
     intlResources: {
       metaTitle: 'International & Sinophone Crisis Resources — Crepus Not-Alone',
       metaDescription:
-        'Direct crisis helplines across Mainland China, Hong Kong, and Taiwan alongside verified global crisis directories in 130+ countries.',
+        'Direct crisis helplines across Mainland China, Hong Kong S.A.R, China, and Taiwan, China alongside verified global crisis directories in 130+ countries.',
       backLabel: '← Back to Find Help',
       eyebrow: 'International Resources',
       title: 'Wherever you are, support exists in your region.',
@@ -131,7 +131,7 @@ export const content: Record<Locale, SiteCopy> = {
       mainlandHeading: 'Mainland China',
       // mainlandSub: 'Tap any number below to call directly for confidential public-welfare counseling or 24/7 crisis support',
       mainlandSub: '',
-      hkTwHeading: 'Hong Kong & Taiwan',
+      hkTwHeading: 'Hong Kong S.A.R, China & Taiwan, China',
       // hkTwSub: '24/7 multilingual and Sinophone crisis prevention services',
       hkTwSub: '',
       globalHeading: 'Global & Multi-Country Directories',
